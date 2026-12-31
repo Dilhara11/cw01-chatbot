@@ -179,7 +179,9 @@ CONCERNS = [
                      "sick on the day of", "ill on the day of", "sick during my exam",
                      "ill during my exam", "too sick to sit", "too ill to sit",
                      "couldn't sit my exam", "could not sit my exam", "couldn't attend my exam",
-                     "could not attend my exam", "medical certificate"],
+                     "could not attend my exam", "medical certificate",
+                     "ill during an exam", "sick during an exam", "ill before my exam",
+                     "sick before my exam", "ill on my exam day", "sick on my exam day"],
     },
     {
         "name": "CareerUncertainty",
@@ -234,7 +236,8 @@ CONCERNS = [
         "keywords": ["homesick", "homesickness", "miss home", "missing home",
                      "miss my home", "miss my family", "missing my family",
                      "miss my parents", "missing my parents", "far from home",
-                     "away from home", "lonely", "feel alone", "settling in"],
+                     "away from home", "lonely", "feel alone", "settling in",
+                     "hard to adjust", "adjusting to", "adjust to university"],
     },
     {
         "name": "PersistentLowMood",

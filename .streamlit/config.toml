@@ -1,0 +1,44 @@
+# How the chat page looks. Streamlit reads this file when it starts.
+
+[client]
+toolbarMode = "viewer"            # hide the Deploy button and the developer menu
+
+# These two keep the promise in the privacy note.
+[server]
+address = "localhost"             # only this computer can open the page
+
+[browser]
+gatherUsageStats = false          # send nothing to Streamlit
+
+[theme]
+baseFontSize = 17                 # a little larger than normal, easier to read
+baseRadius = "0.6rem"
+buttonRadius = "0.6rem"
+headingFontSizes = ["1.8rem", "1.15rem", "1.05rem"]
+headingFontWeights = [700, 650, 600]
+linkUnderline = true              # links must not depend on colour alone
+showWidgetBorder = true
+paddingTop = "2rem"
+
+# The page follows the light or dark setting of the device.
+[theme.light]
+primaryColor = "#0F6E66"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EDF5F3"
+textColor = "#1B2A29"
+linkColor = "#0B5F58"
+
+[theme.light.sidebar]
+backgroundColor = "#F4F9F8"
+secondaryBackgroundColor = "#FFFFFF"
+
+[theme.dark]
+primaryColor = "#1B7F75"
+backgroundColor = "#0F1817"
+secondaryBackgroundColor = "#1B2826"
+textColor = "#E7F0EE"
+linkColor = "#86D6CA"
+
+[theme.dark.sidebar]
+backgroundColor = "#141F1D"
+secondaryBackgroundColor = "#1B2826"

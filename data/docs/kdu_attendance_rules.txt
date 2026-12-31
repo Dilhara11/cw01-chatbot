@@ -1,6 +1,6 @@
 Title: KDU attendance rules for end semester exams
 Source: KDU Rules for the Conduct of Undergraduate Degree Programmes 2024, section 4.1
-URL: https://focj.kdu.ac.lk/wp-content/uploads/2024/11/Rules-for-the-conduct-of-Degree-Programmes2024.pdf
+URL: https://focj.kdu.ac.lk/wp-content/uploads/2024/11/Rules-for-the-conduct-of-Degree-Programmes2024.pdf#page=9
 Accessed: 2026-12-31
 Type: institutional
 Area: academic
@@ -8,7 +8,7 @@ Applies to: Intake 41 onwards
 
 To sit an end semester examination in a course unit for the first time, a KDU student needs an attendance record of at least 80%.
 
-An attendance record of at least 60% may be considered if there are valid medical grounds, or another valid reason approved by the Faculty Board.
+Attendance below 80% is not enough by itself. Attendance from 60% to 79% may be considered only if there are valid medical grounds, or another valid reason approved by the Faculty Board. This exception does not cover attendance below 60%.
 
 A student whose attendance does not meet this requirement is treated as a repeat candidate. The highest grade they can earn for that course unit when they sit the exam later is limited to a C.
 

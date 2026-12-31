@@ -19,6 +19,12 @@ def simplify(text):
     return text.strip()
 
 
+def load_ontology():
+    """Open counselling.owl."""
+    with open(OWL_FILE, "rb") as file:
+        return get_ontology("http://example.org/counselling.owl").load(fileobj=file)
+
+
 def read_concern(item):
     """Follow the relationships from one concern and collect what they point to."""
     referral = None
@@ -31,15 +37,14 @@ def read_concern(item):
         "keywords": [simplify(word) for word in item.keyword],
         "resources": [document.docId for document in item.recommendsResource],
         "referral": referral,
+        "supported_by": [service.name for service in item.supportedBy],
+        "is_wellbeing": isinstance(item, onto.WellbeingConcern),
     }
 
 
 def load_concerns():
     """Read every concern from counselling.owl, with the most serious first:
     high risk before low risk, and wellbeing before academic when the risk is the same."""
-    with open(OWL_FILE, "rb") as file:
-        onto = get_ontology("http://example.org/counselling.owl").load(fileobj=file)
-
     items = onto.WellbeingConcern.instances() + onto.AcademicConcern.instances()
 
     concerns = []
@@ -50,7 +55,18 @@ def load_concerns():
     return concerns
 
 
-CONCERNS = load_concerns()    # read the file once, when the program starts
+def load_services():
+    """Read the title and description of every referral service."""
+    services = {}
+    for item in onto.ReferralService.instances():
+        services[item.name] = {"title": item.resourceTitle, "description": item.description}
+    return services
+
+
+# Read the file once, when the program starts.
+onto = load_ontology()
+CONCERNS = load_concerns()
+SERVICES = load_services()
 
 
 def mentions(question, keyword):
@@ -72,8 +88,12 @@ def find_concerns(question):
 
 
 def analyse(question):
-    """Return the concerns in a question, with their documents, referral and risk."""
-    result = {"concerns": [], "resources": [], "referral": None, "risk": "low"}
+    """Return the concerns in a question, with their documents, referral and risk.
+
+    supported_by        other services that can also help
+    needs_professional  True if a wellbeing concern requires a referral"""
+    result = {"concerns": [], "resources": [], "referral": None, "risk": "low",
+              "supported_by": [], "needs_professional": False}
     found = find_concerns(question)
 
     for concern in found:
@@ -86,6 +106,13 @@ def analyse(question):
         if result["referral"] is None:
             result["referral"] = concern["referral"]
 
+        for service in concern["supported_by"]:
+            if service not in result["supported_by"]:
+                result["supported_by"].append(service)
+
+        if concern["is_wellbeing"] and concern["referral"]:
+            result["needs_professional"] = True
+
     if found:
         result["risk"] = found[0]["risk"]
     return result
@@ -95,4 +122,4 @@ if __name__ == "__main__":
     question = " ".join(sys.argv[1:]) or "My attendance has dropped below 80%"
     print(f"Question: {question}")
     for name, value in analyse(question).items():
-        print(f"  {name:<10} {value}")
+        print(f"  {name:<20} {value}")
