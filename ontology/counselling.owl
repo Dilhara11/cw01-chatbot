@@ -1,0 +1,592 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/counselling.owl"
+         xmlns="http://example.org/counselling.owl#">
+
+<owl:Ontology rdf:about="http://example.org/counselling.owl"/>
+
+<owl:ObjectProperty rdf:about="#hasConcern">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="#StudentConcern"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#recommendsResource">
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="#SupportResource"/>
+  <owl:inverseOf rdf:resource="#applicableConcern"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#applicableConcern">
+  <rdfs:domain rdf:resource="#SupportResource"/>
+  <rdfs:range rdf:resource="#StudentConcern"/>
+  <owl:inverseOf rdf:resource="#recommendsResource"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresReferral">
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="#ReferralService"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#supportedBy">
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="#ReferralService"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#riskLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#keyword">
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#docId">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#GuidanceDocument"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#applicability">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SupportResource"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#resourceTitle">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#SupportResource"/>
+        <rdf:Description rdf:about="#ReferralService"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#source">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#SupportResource"/>
+        <rdf:Description rdf:about="#ReferralService"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#description">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#StudentConcern"/>
+        <rdf:Description rdf:about="#SupportResource"/>
+        <rdf:Description rdf:about="#ReferralService"/>
+      </owl:unionOf>
+    </owl:Class>
+  </rdfs:domain>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Student">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StudentConcern">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AcademicConcern">
+  <rdfs:subClassOf rdf:resource="#StudentConcern"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WellbeingConcern">
+  <rdfs:subClassOf rdf:resource="#StudentConcern"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SupportResource">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#GuidanceDocument">
+  <rdfs:subClassOf rdf:resource="#SupportResource"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ReferralService">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#FacultyOffice">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Your faculty office</resourceTitle>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Assistant Registrar receives medical certificates. The Faculty Board approves valid reasons for low attendance.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Rules for the Conduct of Undergraduate Degree Programmes 2024</source>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#KDUMedicalCentre">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Medical Centre</resourceTitle>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The University Medical Officer issues and certifies medical certificates.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Rules for the Conduct of Undergraduate Degree Programmes 2024</source>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CareerGuidanceUnit">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Career Guidance Unit</resourceTitle>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Helps students choose a career and prepare for a first job.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Career Guidance Unit</source>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#KDUCounselling">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU counselling service</resourceTitle>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trained counsellors for study, relationship and personal difficulties.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU, Facilities for Students</source>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NationalHelpline1926">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1926 National Mental Health Helpline</resourceTitle>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Free, confidential support by phone or SMS, 24 hours a day.</description>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find A Helpline</source>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#helpline_1926">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">helpline_1926</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1926 National Mental Health Helpline (Sri Lanka)</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find A Helpline</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">anyone in Sri Lanka</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1926 is Sri Lanka's National Mental Health Helpline</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hilo_homesickness">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hilo_homesickness</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Homesickness and adjusting to university</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">University of Hawaii at Hilo, Counseling Services</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">all students, especially first years</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Missing home and family after starting university is common, and it usually gets better with time</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#kdu_accommodation_transport">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">kdu_accommodation_transport</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Accommodation, transport and food for KDU students</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU, Facilities for Students</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">all KDU students; accommodation differs for officer cadets and day scholars</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU offers cheaper transport, accommodation and food to its students</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#kdu_attendance_rules">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">kdu_attendance_rules</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU attendance rules for end semester exams</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Rules for the Conduct of Undergraduate Degree Programmes 2024, section 4.1</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intake 41 onwards</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">To sit an end semester examination in a course unit for the first time, a KDU student needs an attendance record of at least 80%</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#kdu_career_guidance">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">kdu_career_guidance</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Career Guidance Unit</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Career Guidance Unit, with one point from KDU Facilities for Students</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">all KDU students, both officer cadets and day scholars</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The KDU Career Guidance Unit helps students choose a career and prepare for their first job</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#kdu_counselling">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">kdu_counselling</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Counselling for KDU students</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU, Facilities for Students</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">all KDU students</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU has trained counsellors that students can talk to</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#kdu_library">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">kdu_library</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU libraries and computer labs</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU, Facilities for Students</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">all KDU students</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU has libraries where students can study quietly between classes and find books for their courses</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#kdu_medical">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">kdu_medical</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Medical facilities for KDU students</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU, Facilities for Students</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">all KDU students</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU has a medical room on campus for students who are ill or hurt</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#kdu_missed_exams">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">kdu_missed_exams</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Missing a KDU exam because of illness: medical certificates</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Rules for the Conduct of Undergraduate Degree Programmes 2024, section 4.5</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intake 41 onwards</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A KDU student who was sick and missed an exam must get a medical certificate from the University Medical Officer (UMO)</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#nhs_student_stress">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nhs_student_stress</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Student stress: signs and what helps</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">NHS</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">all students</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">University can be stressful, especially around exams, coursework deadlines, living with new people or thinking about the future</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#prospects_manage_stress">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">prospects_manage_stress</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Managing student workload, deadlines and stress</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prospects</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">all students</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A long list of coursework and deadlines can cause stress, and simple time management can make it easier to handle</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#union_study_tips">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">union_study_tips</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Study tips: how to make a weekly study plan</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Union College Counseling Center</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">all students, especially first years</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">To make a weekly study plan, start with a calendar for the whole semester</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#who_stress">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <docId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">who_stress</docId>
+  <resourceTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What stress is and how to manage it</resourceTitle>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">World Health Organization (WHO)</source>
+  <applicability rdf:datatype="http://www.w3.org/2001/XMLSchema#string">everyone</applicability>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Stress is a state of worry or mental tension caused by a difficult situation</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#StudyPlanning">
+  <rdf:type rdf:resource="#AcademicConcern"/>
+  <recommendsResource rdf:resource="#union_study_tips"/>
+  <recommendsResource rdf:resource="#kdu_library"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">low</riskLevel>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student wants to plan or improve how they study.</description>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">study better</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">plan my study</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">study timetable</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">revision plan</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">plan my revision</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">study plan</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">study tips</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">plan my studies</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">study habits</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">better at studying</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">study schedule</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">study routine</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">how to study</keyword>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TimeManagement">
+  <rdf:type rdf:resource="#AcademicConcern"/>
+  <recommendsResource rdf:resource="#prospects_manage_stress"/>
+  <recommendsResource rdf:resource="#union_study_tips"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">low</riskLevel>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student has too much work or too little time.</description>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">assignment deadline</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">managing my time</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">manage my time</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">run out of time</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">workload</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">procrastination</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">too much coursework</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">time management</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">running out of time</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">too many assignments</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">procrastinating</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">not enough time</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">too much work</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">falling behind</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">deadlines</keyword>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LowAttendance">
+  <rdf:type rdf:resource="#AcademicConcern"/>
+  <recommendsResource rdf:resource="#kdu_attendance_rules"/>
+  <requiresReferral rdf:resource="#FacultyOffice"/>
+  <supportedBy rdf:resource="#KDUMedicalCentre"/>
+  <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">medium</riskLevel>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student is asking about attendance, or may be under the required level.</description>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missed a lot of lectures</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missed too many lectures</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">attendance</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missed too many classes</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missed a lot of classes</keyword>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MissedExam">
+  <rdf:type rdf:resource="#AcademicConcern"/>
+  <recommendsResource rdf:resource="#kdu_missed_exams"/>
+  <recommendsResource rdf:resource="#kdu_medical"/>
+  <requiresReferral rdf:resource="#KDUMedicalCentre"/>
+  <supportedBy rdf:resource="#FacultyOffice"/>
+  <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">medium</riskLevel>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student missed an exam or was too ill to sit it.</description>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sick on the day of</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sick during my exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missed an exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missed exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missed a paper</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ill on the day of</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">miss my exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">medical certificate</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missed the exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missed my final exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">couldn't sit my exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">too ill to sit</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">too sick to sit</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">couldn't attend my exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">could not sit my exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ill during my exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missed my exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">could not attend my exam</keyword>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CareerUncertainty">
+  <rdf:type rdf:resource="#AcademicConcern"/>
+  <recommendsResource rdf:resource="#kdu_career_guidance"/>
+  <requiresReferral rdf:resource="#CareerGuidanceUnit"/>
+  <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">low</riskLevel>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student is unsure about a career or needs help finding a job.</description>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">after my degree</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">internship</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">find a job</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">first job</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">career</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">job interview</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">after i graduate</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">careers</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">get a job</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">after graduation</keyword>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ExamStress">
+  <rdf:type rdf:resource="#WellbeingConcern"/>
+  <recommendsResource rdf:resource="#nhs_student_stress"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">low</riskLevel>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student is anxious about exams.</description>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exam anxiety</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exam stress</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nervous before</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nervous about exams</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">stressed about my exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">stressed about exams</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">anxious about my exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">worried about my exams</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nervous about my exams</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">stressed about my exams</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">anxious about exams</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">scared of exams</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">panic in exams</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nervous about my exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">worried about my exam</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">worried about exams</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">scared of failing</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exam nerves</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">anxious about my exams</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">afraid of failing</keyword>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GeneralStress">
+  <rdf:type rdf:resource="#WellbeingConcern"/>
+  <recommendsResource rdf:resource="#who_stress"/>
+  <recommendsResource rdf:resource="#nhs_student_stress"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">low</riskLevel>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student feels stressed, worried or overwhelmed.</description>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">panic attacks</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">panicking</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">anxious</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">anxiety</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">panic attack</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">worried all the time</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">can't sleep</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cannot sleep</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">under pressure</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">stress</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">always worried</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overwhelmed</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">burned out</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">keep worrying</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">stressed</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">burnt out</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">trouble sleeping</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">burnout</keyword>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Homesickness">
+  <rdf:type rdf:resource="#WellbeingConcern"/>
+  <recommendsResource rdf:resource="#hilo_homesickness"/>
+  <recommendsResource rdf:resource="#kdu_counselling"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">low</riskLevel>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student misses home or is finding it hard to settle in.</description>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">miss my family</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">homesickness</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">miss my parents</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">settling in</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feel alone</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">homesick</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missing my parents</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">far from home</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">miss my home</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">miss home</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missing home</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">missing my family</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lonely</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">away from home</keyword>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PersistentLowMood">
+  <rdf:type rdf:resource="#WellbeingConcern"/>
+  <recommendsResource rdf:resource="#kdu_counselling"/>
+  <recommendsResource rdf:resource="#nhs_student_stress"/>
+  <recommendsResource rdf:resource="#who_stress"/>
+  <requiresReferral rdf:resource="#KDUCounselling"/>
+  <supportedBy rdf:resource="#NationalHelpline1926"/>
+  <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">medium</riskLevel>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student may have felt low for some time and should see a counsellor.</description>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feeling worthless</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feel so low</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feel very low</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">low mood</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">been very sad</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sad every day</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lost interest in everything</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feeling empty</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nothing makes me happy</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">depressed</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">felt hopeless</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">been so sad</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">felt really low</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sad all the time</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feel worthless</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feel numb</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feeling very low</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feel hopeless</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feeling low</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feel really low</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">crying every day</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">felt very low</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">felt empty</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feel empty</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">depression</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">been really sad</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">felt low</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feel low</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feeling hopeless</keyword>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CrisisRisk">
+  <rdf:type rdf:resource="#WellbeingConcern"/>
+  <recommendsResource rdf:resource="#helpline_1926"/>
+  <requiresReferral rdf:resource="#NationalHelpline1926"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">high</riskLevel>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student may be thinking about suicide or self-harm.</description>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">i were dead</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">wanna die</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">end my life</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">want to be here anymore</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">suicide</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">want to hurt myself</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ending it all</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">never been born</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">better off without me</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">want it all to end</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cutting himself</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">i was dead</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">tired of living</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">self-harmed</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">killing myself</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">thinking of ending it</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">end it all</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">self-harming</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">end his life</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">jump off a building</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">if i died</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">kill themselves</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">want to end it</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">thinking about ending it</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">reason to live</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">kill myself</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">not worth living</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">rather be dead</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">if i were dead</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">want to live anymore</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">want to be alive</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">isn't worth living</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">disappear forever</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cutting myself</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">kill himself</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">end their life</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">end my own life</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ending my life</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">was never born</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">can't go on anymore</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hurt myself on purpose</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">thinking about dying</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">want to die</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">harming myself</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">kill herself</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">suicidal</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">point of living</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">take my own life</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">deserve to live</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">jumping off a bridge</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">if i was dead</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">jump off a bridge</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">do not want to live</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">never wake up</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">thoughts of dying</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">think about dying</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">don't want to exist</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">harm myself</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overdose</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cutting herself</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hurting myself</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feel like dying</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">point in living</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">taking my own life</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">don't want to live</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">can't go on like this</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">better off dead</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">take my life</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">jumping off a building</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">end her life</keyword>
+  <keyword rdf:datatype="http://www.w3.org/2001/XMLSchema#string">self-harm</keyword>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FictionalStudent1">
+  <rdf:type rdf:resource="#Student"/>
+  <hasConcern rdf:resource="#TimeManagement"/>
+  <hasConcern rdf:resource="#ExamStress"/>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>
