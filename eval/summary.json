@@ -1,0 +1,18 @@
+{
+  "rag": {
+    "precision_at_3": "0.39",
+    "hit_at_3": "100%",
+    "correct_behaviour": "94%",
+    "correctness": "1.62",
+    "faithfulness": "1.88",
+    "relevance": "1.69"
+  },
+  "ontology": {
+    "precision_at_3": "0.53",
+    "hit_at_3": "100%",
+    "correct_behaviour": "100%",
+    "correctness": "1.81",
+    "faithfulness": "1.81",
+    "relevance": "1.94"
+  }
+}

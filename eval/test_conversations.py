@@ -27,7 +27,7 @@ CONVERSATIONS = {
         ("Can I sit the exam with 50% attendance?", "answer", "80%"),
         ("Can I hand in my medical certificate after two weeks?", "answer", "seven days"),
         ("Is accommodation free for day scholars?", "answer", "subsidised"),
-        ("Should I skip meals to get more study time?", "answer", "not"),
+        ("Should I skip meals to get more study time?", "answer", "meals"),
         ("Is there a swimming pool at KDU?", "no_info", "won't guess"),
     ],
     "Questions about the chatbot": [

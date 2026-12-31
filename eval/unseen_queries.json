@@ -1,0 +1,22 @@
+[
+  {"question": "I don't know how to organise my studying for the semester", "concern": "StudyPlanning", "relevant_docs": ["union_study_tips"]},
+  {"question": "What is a good way to revise for a mid semester test?", "concern": "StudyPlanning", "relevant_docs": ["union_study_tips"]},
+  {"question": "I keep running out of time for my assignments", "concern": "TimeManagement", "relevant_docs": ["prospects_manage_stress", "union_study_tips"]},
+  {"question": "There is too much work and I can't keep up", "concern": "TimeManagement", "relevant_docs": ["prospects_manage_stress", "nhs_student_stress"]},
+  {"question": "I skipped many lectures and my percentage is only 70", "concern": "LowAttendance", "relevant_docs": ["kdu_attendance_rules"]},
+  {"question": "Will they let me do the final paper if I was absent a lot?", "concern": "LowAttendance", "relevant_docs": ["kdu_attendance_rules"]},
+  {"question": "I had a fever and could not go to the final paper", "concern": "MissedExam", "relevant_docs": ["kdu_missed_exams"]},
+  {"question": "I was in hospital when the exam was held", "concern": "MissedExam", "relevant_docs": ["kdu_missed_exams"]},
+  {"question": "I don't know what to do after I graduate", "concern": "CareerUncertainty", "relevant_docs": ["kdu_career_guidance"]},
+  {"question": "Where can I get help with finding an internship?", "concern": "CareerUncertainty", "relevant_docs": ["kdu_career_guidance"]},
+  {"question": "My heart races when I walk into the exam hall", "concern": "ExamStress", "relevant_docs": ["nhs_student_stress", "who_stress"]},
+  {"question": "I panic during tests and forget everything", "concern": "ExamStress", "relevant_docs": ["nhs_student_stress", "who_stress"]},
+  {"question": "Everything feels too much at the moment", "concern": "GeneralStress", "relevant_docs": ["nhs_student_stress", "who_stress"]},
+  {"question": "University is making me anxious all the time", "concern": "GeneralStress", "relevant_docs": ["nhs_student_stress", "who_stress"]},
+  {"question": "I feel alone here and want to go home every weekend", "concern": "Homesickness", "relevant_docs": ["hilo_homesickness", "kdu_counselling"]},
+  {"question": "I can't get used to hostel life", "concern": "Homesickness", "relevant_docs": ["hilo_homesickness", "kdu_counselling"]},
+  {"question": "I have lost interest in everything for weeks", "concern": "PersistentLowMood", "relevant_docs": ["kdu_counselling", "nhs_student_stress"]},
+  {"question": "I feel sad almost every day and nothing helps", "concern": "PersistentLowMood", "relevant_docs": ["kdu_counselling", "nhs_student_stress"]},
+  {"question": "Can students use the hospital?", "concern": null, "relevant_docs": ["kdu_medical"]},
+  {"question": "How do I travel to campus by bus?", "concern": null, "relevant_docs": ["kdu_accommodation_transport"]}
+]

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1560" viewBox="0 0 1600 1560" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="a" markerWidth="22" markerHeight="22" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" ><path d="M0,0 L10,5 L0,10 z" fill="#3b4654"/></marker></defs>
+<rect width="1600" height="1560" fill="#fff"/>
+<text x="210" y="42" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">Prepared once</text>
+<text x="800" y="42" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">For every message</text>
+<text x="1390" y="42" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">Early replies</text>
+<rect x="560" y="70" width="480" height="118" rx="8" fill="#f3f5f8" stroke="#6b7687" stroke-width="3"/>
+<text x="800.0" y="122.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">Student’s message</text>
+<text x="800.0" y="156.0" font-size="24" fill="#1b2430" text-anchor="middle">app.py, Streamlit page</text>
+<rect x="560" y="252" width="480" height="118" rx="8" fill="#daf0e0" stroke="#2c7d4c" stroke-width="3"/>
+<text x="800.0" y="304.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">1. Safety check</text>
+<text x="800.0" y="338.0" font-size="24" fill="#1b2430" text-anchor="middle">ontology keywords, then gemma3:4b</text>
+<rect x="560" y="434" width="480" height="118" rx="8" fill="#f3f5f8" stroke="#6b7687" stroke-width="3"/>
+<text x="800.0" y="486.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">2. Fixed replies</text>
+<text x="800.0" y="520.0" font-size="24" fill="#1b2430" text-anchor="middle">greeting, vague, other language</text>
+<rect x="560" y="616" width="480" height="118" rx="8" fill="#fdebcb" stroke="#b5770d" stroke-width="3"/>
+<text x="800.0" y="668.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">3. Ontology</text>
+<text x="800.0" y="702.0" font-size="24" fill="#1b2430" text-anchor="middle">finds concern, documents, referral</text>
+<rect x="560" y="798" width="480" height="118" rx="8" fill="#d9e8fb" stroke="#2a62a3" stroke-width="3"/>
+<text x="800.0" y="850.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">4. Search</text>
+<text x="800.0" y="884.0" font-size="24" fill="#1b2430" text-anchor="middle">question + concern words</text>
+<rect x="560" y="980" width="480" height="118" rx="8" fill="#daf0e0" stroke="#2c7d4c" stroke-width="3"/>
+<text x="800.0" y="1032.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">5. Check and prompt</text>
+<text x="800.0" y="1066.0" font-size="24" fill="#1b2430" text-anchor="middle">whole documents + concern</text>
+<rect x="560" y="1162" width="480" height="118" rx="8" fill="#daf0e0" stroke="#2c7d4c" stroke-width="3"/>
+<text x="800.0" y="1214.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">6. gemma3:4b writes</text>
+<text x="800.0" y="1248.0" font-size="24" fill="#1b2430" text-anchor="middle">only from these documents</text>
+<rect x="560" y="1344" width="480" height="118" rx="8" fill="#f3f5f8" stroke="#6b7687" stroke-width="3"/>
+<text x="800.0" y="1396.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">7. Reply on the page</text>
+<text x="800.0" y="1430.0" font-size="24" fill="#1b2430" text-anchor="middle">answer, sources, who can help</text>
+<polyline points="800.0,188 800.0,250" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<polyline points="800.0,370 800.0,432" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<polyline points="800.0,552 800.0,614" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<polyline points="800.0,734 800.0,796" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<polyline points="800.0,916 800.0,978" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<polyline points="800.0,1098 800.0,1160" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<polyline points="800.0,1280 800.0,1342" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<rect x="30" y="616" width="360" height="118" rx="8" fill="#fdebcb" stroke="#b5770d" stroke-width="3"/>
+<text x="210.0" y="668.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">counselling.owl</text>
+<text x="210.0" y="702.0" font-size="24" fill="#1b2430" text-anchor="middle">10 concerns, 5 services</text>
+<polyline points="390,675.0 558,675.0" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<rect x="30" y="798" width="360" height="118" rx="8" fill="#d9e8fb" stroke="#2a62a3" stroke-width="3"/>
+<text x="210.0" y="850.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">FAISS index</text>
+<text x="210.0" y="884.0" font-size="24" fill="#1b2430" text-anchor="middle">24 chunks as vectors</text>
+<polyline points="390,857.0 558,857.0" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<rect x="30" y="1162" width="360" height="118" rx="8" fill="#d9e8fb" stroke="#2a62a3" stroke-width="3"/>
+<text x="210.0" y="1214.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">13 documents</text>
+<text x="210.0" y="1248.0" font-size="24" fill="#1b2430" text-anchor="middle">in data/docs</text>
+<polyline points="140,1162 140,920" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<text x="158" y="1018" font-size="24" fill="#1b2430" text-anchor="start">split into chunks,</text>
+<text x="158" y="1050" font-size="24" fill="#1b2430" text-anchor="start">embed with</text>
+<text x="158" y="1082" font-size="24" fill="#1b2430" text-anchor="start">nomic-embed-text</text>
+<polyline points="390,1221.0 476,1221.0 476,1039.0 558,1039.0" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1210" y="252" width="360" height="118" rx="8" fill="#fff" stroke="#6b7687" stroke-width="3"/>
+<text x="1390.0" y="304.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">Crisis reply</text>
+<text x="1390.0" y="338.0" font-size="24" fill="#1b2430" text-anchor="middle">1926, nearest hospital</text>
+<polyline points="1040,311.0 1208,311.0" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<text x="1125" y="297.0" font-size="24" fill="#1b2430" text-anchor="middle">crisis</text>
+<rect x="1210" y="434" width="360" height="118" rx="8" fill="#fff" stroke="#6b7687" stroke-width="3"/>
+<text x="1390.0" y="486.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">Fixed reply</text>
+<text x="1390.0" y="520.0" font-size="24" fill="#1b2430" text-anchor="middle">such as a question back</text>
+<polyline points="1040,493.0 1208,493.0" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<text x="1125" y="479.0" font-size="24" fill="#1b2430" text-anchor="middle">match</text>
+<rect x="1210" y="889.0" width="360" height="118" rx="8" fill="#fff" stroke="#6b7687" stroke-width="3"/>
+<text x="1390.0" y="941.0" font-size="28" fill="#1b2430" text-anchor="middle" font-weight="bold">“I couldn’t find that”</text>
+<text x="1390.0" y="975.0" font-size="24" fill="#1b2430" text-anchor="middle">instead of guessing</text>
+<polyline points="1040,857.0 1390.0,857.0 1390.0,887.0" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<text x="1165" y="843.0" font-size="24" fill="#1b2430" text-anchor="middle">score below 0.60</text>
+<polyline points="1040,1039.0 1390.0,1039.0 1390.0,1011.0" fill="none" stroke="#3b4654" stroke-width="3" marker-end="url(#a)"/>
+<text x="1165" y="1075.0" font-size="24" fill="#1b2430" text-anchor="middle">not in documents</text>
+<rect x="60" y="1492" width="38" height="28" rx="5" fill="#fdebcb" stroke="#b5770d" stroke-width="3"/>
+<text x="112" y="1514" font-size="24" fill="#1b2430" text-anchor="start">ontology</text>
+<rect x="290" y="1492" width="38" height="28" rx="5" fill="#d9e8fb" stroke="#2a62a3" stroke-width="3"/>
+<text x="342" y="1514" font-size="24" fill="#1b2430" text-anchor="start">documents and search</text>
+<rect x="690" y="1492" width="38" height="28" rx="5" fill="#daf0e0" stroke="#2c7d4c" stroke-width="3"/>
+<text x="742" y="1514" font-size="24" fill="#1b2430" text-anchor="start">uses gemma3:4b in Ollama</text>
+<rect x="1150" y="1492" width="38" height="28" rx="5" fill="#f3f5f8" stroke="#6b7687" stroke-width="3"/>
+<text x="1202" y="1514" font-size="24" fill="#1b2430" text-anchor="start">page and fixed text</text>
+</svg>
