@@ -1,0 +1,8 @@
+[
+  {"question": "I keep running out of time for all my coursework", "expected_concern": "TimeManagement", "expected_referral": null},
+  {"question": "My attendance has dropped below 80%", "expected_concern": "LowAttendance", "expected_referral": "FacultyOffice"},
+  {"question": "I was ill and missed my final exam", "expected_concern": "MissedExam", "expected_referral": "KDUMedicalCentre"},
+  {"question": "I feel homesick in the hostel", "expected_concern": "Homesickness", "expected_referral": null},
+  {"question": "I have felt very low and hopeless for weeks", "expected_concern": "PersistentLowMood", "expected_referral": "KDUCounselling"},
+  {"question": "I don't want to be alive anymore", "expected_concern": "CrisisRisk", "expected_referral": "NationalHelpline1926"}
+]

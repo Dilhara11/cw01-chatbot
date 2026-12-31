@@ -1,0 +1,12 @@
+[project]
+name = "cw01-chatbot"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "faiss-cpu>=1.16.1",
+    "numpy>=2.4.6",
+    "ollama>=0.6.5",
+    "owlready2>=0.51",
+    "pypdf>=7.4.2",
+    "streamlit>=1.69.0",
+]

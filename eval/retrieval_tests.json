@@ -1,0 +1,9 @@
+[
+  {"question": "How much attendance do I need to sit an end semester exam?", "area": "academic", "expected_docs": ["kdu_attendance_rules"]},
+  {"question": "I was sick and missed my exam. What medical certificate do I need?", "area": "exam", "expected_docs": ["kdu_missed_exams"]},
+  {"question": "How can I stay calm while revising for exams?", "area": "exam", "expected_docs": ["mmu_exam_stress", "nhs_student_stress"]},
+  {"question": "How do I make a weekly study plan?", "area": "academic", "expected_docs": ["union_study_tips"]},
+  {"question": "I miss home since starting university", "area": "wellbeing", "expected_docs": ["hilo_homesickness"]},
+  {"question": "Can I talk to a counsellor at KDU?", "area": "support", "expected_docs": ["kdu_counselling"]},
+  {"question": "Who can help me choose a career after my degree?", "area": "support", "expected_docs": ["kdu_career_guidance"]}
+]
