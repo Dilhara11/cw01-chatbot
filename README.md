@@ -104,4 +104,3 @@ All test messages are made up. No real student information is used.
 
 Models: Gemma 3 (Google) and nomic-embed-text (Nomic AI). Libraries: Ollama, FAISS, Owlready2,
 Streamlit, NumPy and pypdf. The link and publisher of every document are at the top of its file.
-Claude Code (Anthropic) was used to write code, tests and documentation.
